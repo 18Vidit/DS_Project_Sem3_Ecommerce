@@ -2,9 +2,7 @@
 let cart = {}; // productId -> quantity
 let currentAuthMode = 'login'; // 'login' or 'signup'
 
-// ==========================================
 // SPA NAVIGATION & GLOBAL SESSION
-// ==========================================
 
 function showView(viewId) {
     document.getElementById('auth-view').style.display = 'none';
@@ -12,7 +10,7 @@ function showView(viewId) {
     document.getElementById('storefront-view').style.display = 'none';
     document.getElementById('my-orders-view').style.display = 'none';
     document.getElementById('admin-dashboard-view').style.display = 'none';
-    
+
     document.getElementById('cust-navbar').style.display = 'none';
     document.getElementById('admin-navbar').style.display = 'none';
 
@@ -46,9 +44,7 @@ function checkGlobalSession() {
     }
 }
 
-// ==========================================
 // CUSTOMER AUTHENTICATION
-// ==========================================
 
 function toggleAuthMode(mode) {
     currentAuthMode = mode;
@@ -70,7 +66,7 @@ async function submitAuth() {
             body: JSON.stringify({ username: user, password: pass })
         });
         const data = await res.json();
-        
+
         if (res.ok) {
             if (currentAuthMode === 'signup') {
                 alert('Signup successful! Please login.');
@@ -83,7 +79,7 @@ async function submitAuth() {
             errorEl.innerText = data.error || "Authentication failed.";
             errorEl.style.display = 'block';
         }
-    } catch(err) {
+    } catch (err) {
         console.error(err);
     }
 }
@@ -106,15 +102,13 @@ async function custFetch(url, options = {}) {
     return response;
 }
 
-// ==========================================
 // ADMIN AUTH & LOGIC
-// ==========================================
 
 async function loginAdmin() {
     const user = document.getElementById('login-username').value;
     const pass = document.getElementById('login-password').value;
     const errorEl = document.getElementById('login-error');
-    
+
     try {
         const res = await fetch('/api/admin/login', {
             method: 'POST',
@@ -129,7 +123,7 @@ async function loginAdmin() {
         } else {
             errorEl.style.display = 'block';
         }
-    } catch(err) {
+    } catch (err) {
         console.error(err);
     }
 }
@@ -158,7 +152,7 @@ async function loadAdminQueue() {
         const orders = await response.json();
         const adminDiv = document.getElementById('admin-orders');
         if (!adminDiv) return;
-        
+
         if (orders.length === 0) {
             adminDiv.innerHTML = '<p>The queue is empty.</p>';
             return;
@@ -190,7 +184,7 @@ async function loadAdminHistory() {
         const orders = await response.json();
         const historyDiv = document.getElementById('admin-history');
         if (!historyDiv) return;
-        
+
         if (orders.length === 0) {
             historyDiv.innerHTML = '<p>No processed orders yet.</p>';
             return;
@@ -228,14 +222,12 @@ async function processNextOrder() {
         } else {
             alert(data.error || "Queue is empty.");
         }
-    } catch(err) {
+    } catch (err) {
         console.error(err);
     }
 }
 
-// ==========================================
 // STOREFRONT & PRODUCTS
-// ==========================================
 
 async function fetchProducts(sort = 'default') {
     try {
@@ -270,9 +262,9 @@ async function openProductModal(id) {
         const res = await fetch(`/api/products/${id}`);
         if (!res.ok) return;
         const p = await res.json();
-        
-        const reviewsHtml = p.reviews.length > 0 
-            ? p.reviews.map(r => `<p>${r}</p>`).join('') 
+
+        const reviewsHtml = p.reviews.length > 0
+            ? p.reviews.map(r => `<p>${r}</p>`).join('')
             : '<p>No reviews yet.</p>';
 
         const body = document.getElementById('modal-body');
@@ -320,9 +312,7 @@ async function submitReview(productId) {
     }
 }
 
-// ==========================================
 // CART & CHECKOUT
-// ==========================================
 
 function addToCart(id, name, price) {
     if (cart[id]) cart[id].quantity += 1;
@@ -334,7 +324,7 @@ function updateCartUI() {
     const cartItemsDiv = document.getElementById('cart-items');
     const cartSummaryDiv = document.querySelector('.cart-summary');
     const totalSpan = document.getElementById('cart-total');
-    
+
     if (Object.keys(cart).length === 0) {
         cartItemsDiv.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
         cartSummaryDiv.style.display = 'none';
@@ -364,7 +354,7 @@ async function checkout() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ items })
         });
-        
+
         if (response.ok) {
             alert("Order placed successfully!");
             cart = {};
@@ -379,16 +369,14 @@ async function checkout() {
     }
 }
 
-// ==========================================
 // CUSTOMER ORDER HISTORY
-// ==========================================
 
 async function fetchMyOrders() {
     try {
         const response = await custFetch('/api/customer/orders');
         const orders = await response.json();
         const list = document.getElementById('customer-orders-list');
-        
+
         if (orders.length === 0) {
             list.innerHTML = '<p>You have no past orders.</p>';
             return;
