@@ -91,18 +91,14 @@ void save_new_customer(const std::string &user, const std::string &pass) {
 }
 
 void initialize_data() {
-  catalog = {{1, "Laptop", "High-performance laptop for programming.", 1200.0,
-              "https://picsum.photos/id/0/300/200"},
-             {2, "Headphones", "Noise-cancelling over-ear headphones.", 150.0,
-              "https://picsum.photos/id/11/300/200"},
-             {3, "Smartphone", "Latest model smartphone with great camera.",
-              800.0, "https://picsum.photos/id/160/300/200"},
-             {4, "Mechanical Keyboard", "Clicky mechanical keyboard.", 100.0,
-              "https://picsum.photos/id/366/300/200"},
-             {5, "Wireless Mouse", "Ergonomic wireless mouse.", 50.0,
-              "https://picsum.photos/id/367/300/200"},
-             {6, "Monitor", "4K Ultra HD Monitor.", 300.0,
-              "https://picsum.photos/id/1/300/200"}};
+    catalog = {
+        {1, "Laptop", "High-performance laptop for programming.", 1200.0, "/images/laptop.jpg"},
+        {2, "Headphones", "Noise-cancelling over-ear headphones.", 150.0, "/images/headphones.jpg"},
+        {3, "Smartphone", "Latest model smartphone with great camera.", 800.0, "/images/smartphone.jpg"},
+        {4, "Mechanical Keyboard", "Clicky mechanical keyboard.", 100.0, "/images/keyboard.jpg"},
+        {5, "Wireless Mouse", "Ergonomic wireless mouse.", 50.0, "/images/mouse.jpg"},
+        {6, "Monitor", "4K Ultra HD Monitor.", 300.0, "/images/monitor.jpg"}
+    };
 
   for (const auto &p : catalog) {
     product_map[p.id] = p;
